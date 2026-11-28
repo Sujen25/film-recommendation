@@ -1,0 +1,104 @@
+# S Movies - Film Recommendation
+
+S Movies is a PHP and MySQL film recommendation web application. It provides user accounts, genre preferences, movie ratings, watchlists, and admin tools for managing movies and users.
+
+## Features
+
+- User signup and login
+- Preferred genre selection
+- Movie browsing and search
+- Movie ratings and watchlist
+- Collaborative, content-based, and fallback recommendations
+- TMDb trending and upcoming movie data
+- Admin login and movie/user management
+
+## Tech Stack
+
+- PHP
+- MySQL/MariaDB
+- HTML and CSS
+- Python 3
+- pandas, scikit-learn, and mysql-connector-python
+- XAMPP on Windows
+
+## Requirements
+
+- XAMPP with Apache and MySQL
+- PHP with MySQLi enabled
+- Python 3
+- Internet access for TMDb movie data
+
+## Installation
+
+1. Copy this project into the XAMPP web directory:
+
+   ```text
+   C:\xampp1\htdocs\film-recommendation
+   ```
+
+2. Start Apache and MySQL from the XAMPP Control Panel.
+
+3. Create a MySQL database named `film-recommendation`:
+
+   ```sql
+   CREATE DATABASE `film-recommendation`;
+   ```
+
+4. Create the required application tables (`users`, `admins`, `movies`, `ratings`, `watchlist`, and `watched_movies`). Import an SQL export if one is provided for the project. No SQL schema file is currently included in this repository.
+
+5. Confirm the database settings in `db/config.php`:
+
+   ```php
+   $host = "localhost";
+   $username = "root";
+   $password = "";
+   $database = "film-recommendation";
+   ```
+
+6. Install the Python dependencies:
+
+   ```powershell
+   py -m pip install pandas mysql-connector-python scikit-learn
+   ```
+
+7. Keep `movielens_movies.csv` and `movielens_ratings.csv` inside the `python` directory. The recommendation script reads them relative to its current working directory.
+
+8. Open the application:
+
+   ```text
+   http://localhost/film-recommendation/
+   ```
+
+## Python Recommendations
+
+Run the recommendation script manually with a user ID:
+
+```powershell
+cd C:\xampp1\htdocs\film-recommendation\python
+py recommend.py 1
+```
+
+The script uses `film-recommendation` as the MySQL database name. The PHP application invokes it through `shell_exec`, so Python must be available to the XAMPP/PHP process and command execution must be permitted.
+
+## Admin Setup
+
+Before using the admin area, open:
+
+```text
+http://localhost/film-recommendation/admin/generate_admin.php
+```
+
+This helper creates a default admin account if one does not exist. Remove or protect `generate_admin.php` after setup so it cannot be reused as an account-management endpoint.
+
+## Main Pages
+
+- `/` - Welcome page
+- `/user/signup.php` - User registration
+- `/user/login.php` - User login
+- `/user/dashboard.php` - Movie browsing and recommendations
+- `/admin/login.php` - Admin login
+- `/admin/dashboard.php` - Admin dashboard
+
+## Configuration Note
+
+The dashboard uses a TMDb API key directly in `user/dashboard.php`. Replace it with your own key and move it to a configuration file outside the web-accessible directory before deploying the application publicly.
